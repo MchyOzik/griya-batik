@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product and Shop - Griya Batik Laras Anom</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+
+<!-- NAVBAR --> 
+<header>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="/static/image/logo.jpeg" />
+      <span class="brand">Laras Anom</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/shop" class="active">Product And Shop</a></li>
+      <li><a href="/about">About Us</a></li>
+      <li><a href="/location">Location</a></li>
+      <li><a href="/developer">Developer's</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- PRODUCT -->
+<section class="product-section">
+
+  <div class="title-container">
+    <h2 class="title">Kain Batik</h2>
+    <a href="{{ url_for('shop2') }}" class="more-products">Produk lainnya</a>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img src="/static/image/kain1.png" alt="Batik 1">
+      <div class="price-tag"><span>Rp. 50000</span></div>
+    </div>
+
+    <div class="product-card">
+      <img src="/static/image/kain2.png" alt="Batik 2">
+      <div class="price-tag"><span>Rp. 100000</span></div>
+    </div>
+
+    <div class="product-card">
+      <img src="/static/image/kain3.png" alt="Batik 3">
+      <div class="price-tag"><span>Rp. 100000</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- POPUP -->
+<div class="popup" id="orderPopup">
+  <div class="popup-content">
+
+    <span class="close-btn" id="closePopup">&times;</span>
+
+    <img id="popupImg" class="popup-img" />
+    <h3 id="popupTitle"></h3>
+
+    <input type="text" id="name" placeholder="Nama Lengkap">
+    <input type="email" id="email" placeholder="Email">
+    <input type="text" id="phone" placeholder="No HP">
+    <textarea id="alamat" placeholder="Alamat"></textarea>
+
+    <select id="payment">
+      <option>Transfer Bank</option>
+      <option>COD</option>
+      <option>E-Wallet</option>
+    </select>
+
+    <input type="number" id="jumlah" value="1" min="1">
+
+    <input type="number" id="harga" readonly>
+    <input type="number" id="total" readonly>
+
+    <button id="checkoutBtn">Checkout</button>
+
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+const popup = document.getElementById("orderPopup");
+const popupImg = document.getElementById("popupImg");
+const popupTitle = document.getElementById("popupTitle");
+
+const harga = document.getElementById("harga");
+const jumlah = document.getElementById("jumlah");
+const total = document.getElementById("total");
+
+// =======================
+// KLIK PRODUK → OPEN POPUP
+// =======================
+document.querySelectorAll(".product-card").forEach(card => {
+  const img = card.querySelector("img");
+  const price = parseInt(card.querySelector("span").innerText.replace(/\D/g, ''));
+
+  img.onclick = () => {
+    popup.classList.add("show");
+    popupImg.src = img.src;
+    popupTitle.innerText = img.alt;
+
+    harga.value = price;
+    jumlah.value = 1;
+    total.value = price;
+  };
+});
+
+// =======================
+// HITUNG TOTAL
+// =======================
+jumlah.addEventListener("input", () => {
+  total.value = harga.value * jumlah.value;
+});
+
+// =======================
+// CLOSE POPUP
+// =======================
+document.getElementById("closePopup").onclick = () => {
+  popup.classList.remove("show");
+};
+
+// =======================
+// CHECKOUT (KIRIM KE DATABASE)
+// =======================
+document.getElementById("checkoutBtn").onclick = async () => {
+
+  const data = {
+    nama: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    alamat: document.getElementById("alamat").value,
+    produk: popupTitle.innerText,
+    jumlah: jumlah.value,
+    harga: harga.value,
+    total: total.value,
+    payment: document.getElementById("payment").value
+  };
+
+  // validasi
+  if (!data.nama || !data.phone) {
+    alert("Nama dan No HP wajib diisi!");
+    return;
+  }
+
+  try {
+    const response = await fetch("/checkout", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      alert("Checkout berhasil!");
+      popup.classList.remove("show");
+    } else {
+      alert("Checkout gagal!");
+    }
+
+  } catch (error) {
+    console.error(error);
+    alert("Server error / backend belum jalan!");
+  }
+};
+
+</script>
+
+</body>
+</html>

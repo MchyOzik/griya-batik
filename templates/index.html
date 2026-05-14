@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Griya Batik Laras Anom</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="/static/image/logo.jpeg" alt="Logo Laras Anom" />
+      <span class="brand">Laras Anom</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/shop">Product and Shop</a></li>
+      <li><a href="/about">About Us</a></li>
+      <li><a href="/location">Location</a></li> 
+      <li><a href="/developer">Developer's</a></li>
+    </ul>
+
+    <div class="nav-icons">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <i class="fa-solid fa-bars menu-toggle"></i>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="overlay"></div>
+
+    <div class="content">
+      <h1>WELCOME To</h1>
+      <h2><span class="griya">Griya Batik</span> <span class="laras">Laras Anom</span></h2>
+      <p class="tagline">"Melestarikan Warisan, Menyulam Masa Depan"</p>
+      <p class="desc">Setiap motif membawa cerita, setiap kain memancarkan jiwa seni nusantara.</p>
+
+      <div class="icons-row">
+  <a href="/templates/shop.html"><i class="fa-solid fa-cart-shopping"></i></a>
+  <a href="/templates/location.html"><i class="fa-solid fa-location-dot"></i></a>
+  <a href="/templates/about.html"><i class="fa-solid fa-store"></i></a>
+</div>
+
+
+    
+
+    <!-- GAMBAR BAJU -->
+    <div class="shirts">
+      <img src="/static/image/baju1.png" alt="Baju Batik 1" class="shirt shirt1" />
+      <img src="/static/image/baju2.png" alt="Baju Batik 2" class="shirt shirt2" />
+    </div>
+  </section>
+
+ <footer class="footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <label for="question">Questions</label>
+      <input type="text" id="question" placeholder="Ask something..." />
+    </div>
+
+    <div class="footer-right">
+      <h4>Detail Informations</h4>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/batik_larasanom/" target="_blank" title="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://api.whatsapp.com/send/?phone=6285780449363&text&type=phone_number&app_absent=0" target="_blank" title="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com/laras.anom.98/" target="_blank" title="Facebook">
+          <i class="fa-brands fa-facebook"></i>
+        </a>
+        <a href="https://www.tiktok.com/@batiklarasanom?_t=8epharb3qaf&_r=1" target="_blank" title="TikTok">
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Blok agar halaman tetap "terkunci"
+  document.body.style.overflow = "hidden";
+
+  // Deteksi scroll wheel
+  let footer = document.querySelector(".footer");
+  let timeout;
+
+  window.addEventListener("wheel", (e) => {
+    if (e.deltaY > 0) {
+      footer.classList.add("show-footer");
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        footer.classList.remove("show-footer");
+      }, 4000); // Footer menghilang setelah 4 detik
+    }
+  });
+</script>
+
+
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

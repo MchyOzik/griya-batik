@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product and Shop - Griya Batik Laras Anom</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="/static/image/logo.jpeg" />
+      <span class="brand">Laras Anom</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/shop">Product And Shop</a></li>
+      <li><a href="/about">About Us</a></li>
+      <li><a href="/location">Location</a></li>
+      <li><a href="/developer">Developer's</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- PRODUCT -->
+<section class="product-section">
+  <div class="title-container">
+    <h2 class="title">Baju & Bucket Batik</h2>
+    <a href="/templates/shop.html" class="more-products">Kembali</a>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img src="/static/image/baju1.png" alt="Batik 7">
+      <div class="price-tag"><span>Rp. 120000</span></div>
+    </div>
+
+    <div class="product-card">
+      <img src="/static/image/baju2.png" alt="Batik 8">
+      <div class="price-tag"><span>Rp. 130000</span></div>
+    </div>
+
+    <div class="product-card">
+      <img src="/static/image/baju3.png" alt="Batik 9">
+      <div class="price-tag"><span>Rp. 115000</span></div>
+    </div>
+
+    <div class="product-card">
+      <img src="/static/image/baju4.png" alt="Batik 10">
+      <div class="price-tag"><span>Rp. 140000</span></div>
+    </div>
+
+    <div class="product-card">
+      <img src="/static/image/bucket 1.png" alt="Bucket 1">
+      <div class="price-tag"><span>Rp. 130000</span></div>
+    </div>
+
+    <div class="product-card">
+      <img src="/static/image/bucket2.png" alt="Bucket 2">
+      <div class="price-tag"><span>Rp. 115000</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- POPUP CHECKOUT -->
+<div class="popup" id="orderPopup">
+  <div class="popup-content">
+    <span class="close-btn" id="closePopup">&times;</span>
+
+    <img id="popupImg" class="popup-img" />
+    <h3 id="popupTitle"></h3>
+
+    <input type="text" id="name" placeholder="Nama Lengkap">
+    <input type="email" id="email" placeholder="Email">
+    <input type="text" id="phone" placeholder="No HP">
+    <textarea id="alamat" placeholder="Alamat"></textarea>
+
+    <input type="file" id="foto">
+
+    <select id="payment">
+      <option>Transfer Bank</option>
+      <option>COD</option>
+      <option>E-Wallet</option>
+    </select>
+
+    <input type="number" id="jumlah" value="1">
+
+    <input type="number" id="harga" readonly>
+    <input type="number" id="total" readonly>
+
+    <input type="hidden" name="produk" id="produkInput">
+
+    <button id="checkoutBtn">Checkout</button>
+  </div>
+</div>
+
+<script>
+const adminNumber = "6285790201784";
+
+const popup = document.getElementById("orderPopup");
+const popupImg = document.getElementById("popupImg");
+const popupTitle = document.getElementById("popupTitle");
+
+const harga = document.getElementById("harga");
+const jumlah = document.getElementById("jumlah");
+const total = document.getElementById("total");
+
+// klik produk
+document.querySelectorAll(".product-card").forEach(card => {
+  const img = card.querySelector("img");
+  const price = parseInt(card.querySelector("span").innerText.replace(/\D/g,''));
+
+  img.onclick = () => {
+    popup.classList.add("show");
+    popupImg.src = img.src;
+    popupTitle.innerText = img.alt;
+
+    harga.value = price;
+    jumlah.value = 1;
+    total.value = price;
+  };
+});
+
+// hitung total
+jumlah.oninput = () => {
+  total.value = harga.value * jumlah.value;
+};
+
+// close popup
+document.getElementById("closePopup").onclick = () => {
+  popup.classList.remove("show");
+};
+
+// kirim WA
+document.getElementById("checkoutBtn").onclick = () => {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
+  const alamat = document.getElementById("alamat").value;
+  const pay = document.getElementById("payment").value;
+
+  if(!name || !phone){
+    alert("Isi data dulu!");
+    return;
+  }
+
+  const msg =
+`Halo Admin 👋
+Nama: ${name}
+Email: ${email}
+HP: ${phone}
+Alamat: ${alamat}
+
+Produk: ${popupTitle.innerText}
+Jumlah: ${jumlah.value}
+Harga: ${harga.value}
+Total: ${total.value}
+
+Metode: ${pay}`;
+
+  window.open(`https://wa.me/${adminNumber}?text=${encodeURIComponent(msg)}`);
+};
+</script>
+
+</body>
+</html>
